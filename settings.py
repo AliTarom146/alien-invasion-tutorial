@@ -1,9 +1,9 @@
 """
 Program Name: Alien Invasion - Track 2
 Author: Ali Tarom
-Purpose: Store the settings for the Milestone 1 space shooter.
+Purpose: Store the settings for the Alien Invasion game.
 Starter Code Links: https://github.com/RedBeard41/alien_Invasion_starter
-Date Updated: November 14, 2026
+Date Updated: November 27, 2026
 """
 
 from pathlib import Path
@@ -33,17 +33,17 @@ class Settings:
             self.base_dir / "Assets" / "images" / "laser_projectile.png"
         )
         self.alien_file = (
-            self.base_dir / "Assets" / "images" / "enemy_4.png"
+            self.base_dir / "Assets" / "images" / "enemy_ant_1.png"
         )
 
         self.laser_sound_file = (
             self.base_dir / "Assets" / "sound" / "laser_fire.wav"
         )
-        self.impact_sound_file = (
-            self.base_dir / "Assets" / "sound" / "impactSound.mp3"
+        self.explosion_sound_file = (
+            self.base_dir / "Assets" / "sound" / "explosion-2.wav"
         )
         self.laser_volume = 0.5
-        self.impact_volume = 0.5
+        self.explosion_volume = 0.5
 
         # Score file
         self.scores_file = (
