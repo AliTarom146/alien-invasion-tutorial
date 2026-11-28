@@ -27,6 +27,7 @@ class Alien(pygame.sprite.Sprite):
             (self.settings.alien_w, self.settings.alien_h)
         )
 
+        self.original_image = self.image.copy()
         self.rect = self.image.get_rect()
         self.set_position(x, y)
 
@@ -44,8 +45,8 @@ class Alien(pygame.sprite.Sprite):
             self.settings.fleet_speed
             * self.settings.fleet_direction
         )
-        self.rect.x = self.x
-        self.rect.y = self.y
+        self.rect.x = round(self.x)
+        self.rect.y = round(self.y)
 
     def check_edges(self) -> bool:
         """Check whether the alien has reached a screen edge."""
@@ -55,6 +56,12 @@ class Alien(pygame.sprite.Sprite):
             return True
 
         return False
+
+    def flip_image(self) -> None:
+        """Flip the alien image horizontally."""
+        self.image = pygame.transform.flip(
+            self.original_image, True, False
+        )
 
     def draw(self) -> None:
         """Draw the alien on the screen."""
