@@ -1,9 +1,9 @@
 """
 Program Name: Alien Invasion - Track 2
 Author: Ali Tarom
-Purpose: Run the Milestone 1 space shooter using custom game assets.
+Purpose: Run the space shooter with custom assets and an alien fleet.
 Starter Code Links: https://github.com/RedBeard41/alien_Invasion_starter
-Date Updated: November 14, 2026
+Date Updated: November 28, 2026
 """
 
 import sys
@@ -12,6 +12,7 @@ import pygame
 from settings import Settings
 from ship import Ship
 from arsenal import Arsenal
+from alien_fleet import AlienFleet
 
 
 class AlienInvasion:
@@ -45,9 +46,20 @@ class AlienInvasion:
         )
         self.laser_sound.set_volume(0.7)
 
-        # Create the ship and its arsenal
+        # Load the alien explosion sound
+        self.explosion_sound = pygame.mixer.Sound(
+            str(self.settings.explosion_sound_file)
+        )
+        self.explosion_sound.set_volume(
+            self.settings.explosion_volume
+        )
+
+        # Create the game objects
         self.arsenal = Arsenal(self)
         self.ship = Ship(self, self.arsenal)
+        self.alien_fleet = AlienFleet(self)
+
+        self.game_active = True
 
     def run_game(self) -> None:
         """Run the main game loop."""
@@ -56,7 +68,15 @@ class AlienInvasion:
         while True:
             clock.tick(self.settings.FPS)
             self._check_events()
-            self.ship.update()
+
+            if self.game_active:
+                self.ship.update()
+                self.alien_fleet.update()
+                self._check_bullet_alien_collisions()
+
+                if self.alien_fleet.check_fleet_bottom():
+                    self.game_active = False
+
             self._update_screen()
 
     def _check_events(self) -> None:
@@ -77,7 +97,7 @@ class AlienInvasion:
         elif event.key == pygame.K_LEFT:
             self.ship.moving_left = True
         elif event.key == pygame.K_SPACE:
-            if self.ship.fire():
+            if self.game_active and self.ship.fire():
                 self.laser_sound.play()
         elif event.key == pygame.K_q:
             pygame.quit()
@@ -90,9 +110,21 @@ class AlienInvasion:
         elif event.key == pygame.K_LEFT:
             self.ship.moving_left = False
 
+    def _check_bullet_alien_collisions(self) -> None:
+        """Check for bullet collisions with aliens."""
+        collisions = self.alien_fleet.check_collisions(
+            self.arsenal.arsenal
+        )
+
+        if collisions:
+            for aliens in collisions.values():
+                for alien in aliens:
+                    self.explosion_sound.play()
+
     def _update_screen(self) -> None:
-        """Draw the background and player ship."""
+        """Draw the background, aliens, and player ship."""
         self.screen.blit(self.background, (0, 0))
+        self.alien_fleet.draw()
         self.ship.draw()
         pygame.display.flip()
 

@@ -1,3 +1,11 @@
+"""
+Program Name: Alien Invasion - Track 2
+Author: Ali Tarom
+Purpose: Manage the alien fleet and its wedge formation.
+Starter Code Links: https://github.com/RedBeard41/alien_Invasion_starter
+Date Updated: November 28, 2026
+"""
+
 import pygame
 from typing import TYPE_CHECKING
 
@@ -22,45 +30,26 @@ class AlienFleet:
         self.create_fleet()
 
     def create_fleet(self) -> None:
-        """Create a fleet of aliens."""
+        """Create aliens in a downward-pointing wedge formation."""
         alien_w = self.settings.alien_w
         alien_h = self.settings.alien_h
-        screen_w = self.settings.screen_w
-        screen_h = self.settings.screen_h
 
-        spacing_x = alien_w * 2
-        spacing_y = alien_h * 2
+        spacing_x = alien_w + 30
+        spacing_y = alien_h + 25
 
-        fleet_w = screen_w // spacing_x - 1
-        fleet_h = (screen_h // 2) // spacing_y - 1
+        center_x = self.settings.screen_w // 2
+        start_y = 70
 
-        fleet_horizontal_space = (fleet_w - 1) * spacing_x + alien_w
-        x_offset = int((screen_w - fleet_horizontal_space) // 2)
+        row_counts = [1, 3, 5, 7, 9]
 
-        fleet_vertical_space = (fleet_h - 1) * spacing_y + alien_h
-        y_offset = int(((screen_h // 2) - fleet_vertical_space) // 2)
+        for row, alien_count in enumerate(row_counts):
+            current_y = start_y + row * spacing_y
 
-        self._create_fleet(
-            fleet_w, fleet_h, spacing_x, spacing_y, x_offset, y_offset
-        )
+            row_width = (alien_count - 1) * spacing_x
+            start_x = center_x - row_width // 2
 
-    def _create_fleet(
-        self,
-        fleet_w: int,
-        fleet_h: int,
-        spacing_x: int,
-        spacing_y: int,
-        x_offset: int,
-        y_offset: int,
-    ) -> None:
-        """Create the rows and columns of aliens."""
-        alien_h = self.settings.alien_h
-
-        for row in range(fleet_h):
-            current_y = spacing_y * row + y_offset
-
-            for col in range(fleet_w):
-                current_x = spacing_x * col + x_offset
+            for col in range(alien_count):
+                current_x = start_x + col * spacing_x
                 self._create_alien(current_x, current_y)
 
     def _create_alien(
@@ -76,7 +65,7 @@ class AlienFleet:
         self.fleet.update()
 
     def check_fleet_edges(self) -> None:
-        """Respond when an alien reaches a screen edge."""
+        """Change fleet direction and move it down at screen edges."""
         for alien in self.fleet:
             if alien.check_edges():
                 self.fleet_direction *= -1

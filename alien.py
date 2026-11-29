@@ -1,3 +1,11 @@
+"""
+Program Name: Alien Invasion - Track 2
+Author: Ali Tarom
+Purpose: Manage individual aliens and their movement.
+Starter Code Links: https://github.com/RedBeard41/alien_Invasion_starter
+Date Updated: November 28, 2026
+"""
+
 import pygame
 from typing import TYPE_CHECKING
 
@@ -27,7 +35,6 @@ class Alien(pygame.sprite.Sprite):
             (self.settings.alien_w, self.settings.alien_h)
         )
 
-        self.original_image = self.image.copy()
         self.rect = self.image.get_rect()
         self.set_position(x, y)
 
@@ -56,12 +63,6 @@ class Alien(pygame.sprite.Sprite):
             return True
 
         return False
-
-    def flip_image(self) -> None:
-        """Flip the alien image horizontally."""
-        self.image = pygame.transform.flip(
-            self.original_image, True, False
-        )
 
     def draw(self) -> None:
         """Draw the alien on the screen."""
