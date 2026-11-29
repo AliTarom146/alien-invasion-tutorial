@@ -2,6 +2,7 @@
 Program Name: Alien Invasion - Track 2
 Author: Ali Tarom
 Purpose: Run the space shooter with custom assets, a wedge alien fleet, collision detection, and explosion effects.
+Starter Code Links: https://github.com/RedBeard41/alien_Invasion_starter
 Date Updated: November 28, 2026
 """
 

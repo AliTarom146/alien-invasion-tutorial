@@ -1,3 +1,11 @@
+"""
+Program Name: Alien Invasion - Track 2
+Author: Ali Tarom
+Purpose: Track game statistics, scores, and high scores.
+Starter Code Links: https://github.com/RedBeard41/alien_Invasion_starter
+Date Updated: November 29, 2026
+"""
+
 import json
 
 
