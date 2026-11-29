@@ -1,8 +1,7 @@
 """
 Program Name: Alien Invasion - Track 2
 Author: Ali Tarom
-Purpose: Run the space shooter with custom assets and an alien fleet.
-Starter Code Links: https://github.com/RedBeard41/alien_Invasion_starter
+Purpose: Run the space shooter with custom assets, a wedge alien fleet, collision detection, and explosion effects.
 Date Updated: November 28, 2026
 """
 
@@ -13,6 +12,7 @@ from settings import Settings
 from ship import Ship
 from arsenal import Arsenal
 from alien_fleet import AlienFleet
+from explosion import Explosion
 
 
 class AlienInvasion:
@@ -59,6 +59,9 @@ class AlienInvasion:
         self.ship = Ship(self, self.arsenal)
         self.alien_fleet = AlienFleet(self)
 
+        # Create a group for explosion effects
+        self.explosions = pygame.sprite.Group()
+
         self.game_active = True
 
     def run_game(self) -> None:
@@ -77,6 +80,7 @@ class AlienInvasion:
                 if self.alien_fleet.check_fleet_bottom():
                     self.game_active = False
 
+            self.explosions.update()
             self._update_screen()
 
     def _check_events(self) -> None:
@@ -117,14 +121,16 @@ class AlienInvasion:
         )
 
         if collisions:
-            for aliens in collisions.values():
-                for alien in aliens:
-                    self.explosion_sound.play()
+            for alien in collisions.keys():
+                explosion = Explosion(self, alien.rect.center)
+                self.explosions.add(explosion)
+                self.explosion_sound.play()
 
     def _update_screen(self) -> None:
-        """Draw the background, aliens, and player ship."""
+        """Draw the background, aliens, explosions, and player ship."""
         self.screen.blit(self.background, (0, 0))
         self.alien_fleet.draw()
+        self.explosions.draw(self.screen)
         self.ship.draw()
         pygame.display.flip()
 

@@ -35,7 +35,9 @@ class Settings:
         self.alien_file = (
             self.base_dir / "Assets" / "images" / "enemy_ant_1.png"
         )
-
+        self.explosion_image_file = (
+            self.base_dir / "Assets" / "images" / "fireball_1.png"
+        )
         self.laser_sound_file = (
             self.base_dir / "Assets" / "sound" / "laser_fire.wav"
         )
