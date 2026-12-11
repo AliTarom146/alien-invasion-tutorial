@@ -1,5 +1,12 @@
-import pygame.font
+"""
+Program Name: Alien Invasion - Track 2
+Author: Ali Tarom
+Purpose: Create and manage the Play button, including its appearance and click detection.
+Starter Code Links: https://github.com/RedBeard41/alien_Invasion_starter
+Date Updated: December, 2026
+"""
 
+import pygame.font
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -15,19 +22,14 @@ class Button:
         self.screen = game.screen
         self.boundaries = game.screen.get_rect()
         self.settings = game.settings
-
         self.font = pygame.font.Font(
             self.settings.font_file,
             self.settings.button_font_size
         )
-
         self.rect = pygame.Rect(
-            0, 0,
-            self.settings.button_w,
-            self.settings.button_h
+            0, 0, self.settings.button_w, self.settings.button_h
         )
         self.rect.center = self.boundaries.center
-
         self._prep_msg(msg)
 
     def _prep_msg(self, msg: str) -> None:
