@@ -1,9 +1,9 @@
 """
 Program Name: Alien Invasion - Track 2
 Author: Ali Tarom
-Purpose: Track game statistics, scores, and high scores.
+Purpose: Track player lives, scores, levels, and saved high scores.
 Starter Code Links: https://github.com/RedBeard41/alien_Invasion_starter
-Date Updated: November 29, 2026
+Date Updated: December, 2026
 """
 
 import json
@@ -44,7 +44,7 @@ class GameStats:
         try:
             contents = json.dumps(scores, indent=4)
             self.path.write_text(contents)
-        except FileNotFoundError:
+        except OSError:
             print("Could not save the high score.")
 
     def update(self, collisions):
@@ -63,9 +63,10 @@ class GameStats:
             self.max_score = self.score
 
     def update_high_score(self):
-        """Update the all-time high score."""
+        """Update and save a new all-time high score."""
         if self.score > self.high_score:
             self.high_score = self.score
+            self.save_scores()
 
     def update_level(self):
         """Move to the next level."""
