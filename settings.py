@@ -58,8 +58,8 @@ class Settings:
         )
 
         # Sound volumes
-        self.laser_volume = 0.5
-        self.explosion_volume = 0.5
+        self.laser_volume = 0.2
+        self.explosion_volume = 0.1
         self.button_volume = 0.5
         self.game_music_volume = 0.3
         self.game_over_music_volume = 0.4
