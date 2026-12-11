@@ -84,6 +84,8 @@ class Settings:
 
         # HUD settings
         self.HUD_font_size = 20
+        self.game_over_font_size = 64
+        self.game_over_text = "GAME OVER"
 
         # Ship settings
         self.ship_w = 40

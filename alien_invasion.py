@@ -4,7 +4,7 @@ Author: Ali Tarom
 Purpose: Run the custom space shooter with a start screen, HUD,
          scoring, lives, levels, sound effects, and background music.
 Starter Code Links: https://github.com/RedBeard41/alien_Invasion_starter
-Date Updated: December, 2026
+Date Updated: December 10, 2026
 """
 
 import sys
@@ -61,6 +61,24 @@ class AlienInvasion:
         )
         self.button_sound.set_volume(
             self.settings.button_volume
+        )
+
+        # Prepare the game-over message.
+        self.game_over_font = pygame.font.Font(
+            str(self.settings.font_file),
+            self.settings.game_over_font_size
+        )
+        self.game_over_image = self.game_over_font.render(
+            self.settings.game_over_text,
+            True,
+            (255, 40, 40)
+        )
+        self.game_over_rect = self.game_over_image.get_rect()
+        self.game_over_rect.centerx = (
+            self.settings.screen_w // 2
+        )
+        self.game_over_rect.centery = (
+            self.settings.screen_h // 2 - 100
         )
 
         # Load game statistics and display components.
@@ -248,6 +266,12 @@ class AlienInvasion:
             self.ship.draw()
             self.hud.draw()
         else:
+            if self.stats.ships_left == 0:
+                self.screen.blit(
+                    self.game_over_image,
+                    self.game_over_rect
+                )
+
             self.play_button.draw()
 
         pygame.display.flip()
