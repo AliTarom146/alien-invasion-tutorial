@@ -1,3 +1,11 @@
+"""
+Program Name: Alien Invasion - Track 2
+Author: Ali Tarom
+Purpose: Display player lives, scores, high scores, and game level.
+Starter Code Links: https://github.com/RedBeard41/alien_Invasion_starter
+Date Updated: December, 2026
+"""
+
 import pygame.font
 
 from typing import TYPE_CHECKING
@@ -33,6 +41,7 @@ class HUD:
         self._prep_score()
         self._prep_high_score()
         self.update_level()
+        self._prep_lives_label()
 
     def _prep_max_score(self):
         """Prepare the maximum score."""
@@ -81,8 +90,8 @@ class HUD:
     def _prep_life_image(self):
         """Prepare the ship image for the lives display."""
         self.life_image = pygame.image.load(
-            self.settings.ship_file
-        )
+            str(self.settings.ship_file)
+        ).convert_alpha()
 
         self.life_image = pygame.transform.scale(
             self.life_image,
@@ -94,7 +103,19 @@ class HUD:
 
         self.life_image_rect = self.life_image.get_rect()
         self.life_image_rect.left = self.padding
-        self.life_image_rect.top = self.padding
+        self.life_image_rect.top = self.padding + 25
+
+    def _prep_lives_label(self):
+        """Prepare the lives label."""
+        lives_string = "LIVES"
+
+        self.lives_image = self.font.render(
+            lives_string, True, self.settings.text_color, None
+        )
+
+        self.lives_rect = self.lives_image.get_rect()
+        self.lives_rect.left = self.padding
+        self.lives_rect.top = self.padding
 
     def update_level(self):
         """Update the level display."""
@@ -107,7 +128,7 @@ class HUD:
         self.level_rect = self.level_image.get_rect()
         self.level_rect.left = self.padding
         self.level_rect.top = (
-            self.life_image_rect.bottom + self.padding
+            self.life_image_rect.bottom + self.padding + 25
         )
 
     def draw(self):
@@ -124,13 +145,16 @@ class HUD:
         self.screen.blit(
             self.level_image, self.level_rect
         )
+        self.screen.blit(
+            self.lives_image, self.lives_rect
+        )
 
         self.draw_lives()
 
     def draw_lives(self):
         """Draw a ship image for each remaining life."""
         current_x = self.padding
-        current_y = self.padding
+        current_y = self.life_image_rect.top
 
         for ship_number in range(self.stats.ships_left):
             self.screen.blit(
